@@ -1,13 +1,23 @@
 // Edit this file to update the site.
-// Each work: [author, title, note, rating]
-// rating: "g" good · "y" optional · "o" hesitant · "r" not recommended · "" unrated
+//
+// The site has one tab per entry in TABS, shown in this order.
+//   kind: "locus" tabs are the loci of theology (numbered on the site);
+//         "list" tabs are general reading lists.
+// Each tab holds sections (cards); each section holds groups; each group holds items.
+// Each item: [author, title, note, rating]
+// rating: "g" recommended · "y" optional · "o" hesitant · "r" not recommended · "" unrated
+// A work may be listed under more than one tab; the site counts it once.
+// A locus with no sections shows as "nothing filed yet".
 window.LIBRARY = [
   {
-    part: "The Core Reading List",
+    id: "core",
+    title: "Core Reading List",
+    kind: "list",
+    intro: "Where to begin: the essential theology, history, philosophy and Fathers.",
     sections: [
       {
-        id: "theology-devotion",
         title: "Theology & Devotion",
+        note: "Works of apologetics are assumed to be read already.",
         groups: [
           { items: [
             ["William Ames", "The Marrow of Theology", "", ""],
@@ -15,11 +25,9 @@ window.LIBRARY = [
             ["William Ames", "A Sketch of the Christian's Catechism", "A suggested daily routine: in the morning, read one Bible chapter and one week of the Sketch. At night, read one chapter and a prayer (or more) from Vermigli's Sacred Prayers.", "y"],
             ["Various", "An Ante-Nicene Fathers collection", "Everyone should read the Ante-Nicene Fathers. This goes beyond Irenaeus and Justin.", ""]
           ]}
-        ],
-        note: "Works of apologetics are assumed to be read already."
+        ]
       },
       {
-        id: "church-history",
         title: "Church History",
         groups: [
           { items: [
@@ -29,7 +37,6 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "philosophy",
         title: "Philosophy",
         groups: [
           { label: "Logic", items: [
@@ -44,7 +51,6 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "reformed-theologians",
         title: "Reformed Theologians",
         groups: [
           { items: [
@@ -61,7 +67,6 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "fathers",
         title: "The Fathers",
         groups: [
           { items: [
@@ -83,48 +88,15 @@ window.LIBRARY = [
             ["Bernard of Clairvaux", "On Grace and Free Will", "A 'Father,' perhaps.", "g"]
           ]}
         ]
-      },
-      {
-        id: "cautions",
-        title: "Cautions",
-        groups: [
-          { label: "Hesitant", items: [
-            ["J. Gresham Machen", "Christianity and Liberalism", "Unread by the reviewer, who assumes it is weak.", "o"],
-            ["Cyril of Alexandria", "Commentary on John", "It's alright, but Gomarus on John is more profitable.", "o"],
-            ["John Cosin", "The History of Popish Transubstantiation", "Better books exist.", "o"]
-          ]},
-          { label: "Not recommended", items: [
-            ["Martin Luther", "The Bondage of the Will", "", "r"],
-            ["Martin Luther", "On Christian Freedom", "", "r"],
-            ["Martin Luther", "Commentary on Galatians", "Say no to antinomianism.", "r"],
-            ["Eusebius", "Church History", "", "r"],
-            ["Alphonsus Liguori", "The Glories of Mary", "", "r"],
-            ["C. S. Lewis", "Mere Christianity", "Just read Baxter.", "r"],
-            ["Tertullian", "Against Marcion", "", "r"],
-            ["Origen", "Against Celsus", "", "r"],
-            ["Jonathan Edwards", "Sinners in the Hands of an Angry God", "", "r"],
-            ["Jonathan Edwards", "Freedom of the Will", "", "r"],
-            ["Martin Chemnitz", "Examination of the Council of Trent", "Read Perkins' Reformed Catholic first.", "r"],
-            ["—", "Homilies of Roman Chrysostom", "", "r"],
-            ["Pseudo-Dionysius", "Works", "", "r"],
-            ["Thomas Watson", "A Body of Divinity", "Read Ames instead.", "r"],
-            ["Theodore Beza", "Christian Questions and Answers", "Too long if both parts are read. Your time is better spent elsewhere.", "r"]
-          ]},
-          { label: "To be clarified", items: [
-            ["John Calvin", "Institutes", "Only some parts are worth reading.", ""],
-            ["Samuel Rutherford", "Lex, Rex", "", ""],
-            ["—", "On the Christ Is One", "Unclear. Possibly Cyril of Alexandria, On the Unity of Christ.", ""],
-            ["—", "Ecclesiastical Institutes", "Possibly Mosheim.", ""]
-          ]}
-        ]
       }
     ]
   },
   {
-    part: "Topical Bibliographies",
+    id: "prolegomena",
+    title: "Prolegomena",
+    kind: "locus",
     sections: [
       {
-        id: "faith-reason",
         title: "Faith & Reason",
         ref: "Baxter, End of Doctrinal Controversies, ch. 5",
         groups: [
@@ -146,7 +118,29 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "judge-of-controversies",
+        title: "Fundamental Articles",
+        ref: "Baxter, End of Doctrinal Controversies, ch. 2",
+        groups: [
+          { items: [
+            ["Richard Baxter", "A Christian Directory", "Q. 138", ""],
+            ["Herman Witsius", "Sacred Dissertations", "Dissertation 2", ""],
+            ["J. H. Heidegger", "Dissertation on the Foundation of Salvation", "", ""],
+            ["Gisbertus Voetius", "Jesuit Skepticism; On Fundamental Articles and Errors", "", ""],
+            ["Samuel Rutherford", "Examination of Arminianism", "On Fundamentals", ""],
+            ["Samuel Rutherford", "A Free Disputation Against Pretended Liberty of Conscience", "Ch. 5–10", ""],
+            ["Daniel Waterland", "A Discourse of Fundamentals", "", ""],
+            ["Bernhardinus De Moor", "On Religion", "§§6–20", ""]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "scripture",
+    title: "Scripture",
+    kind: "locus",
+    sections: [
+      {
         title: "Scripture: Judge & Interpreter",
         ref: "Baxter, End of Doctrinal Controversies, ch. 1",
         groups: [
@@ -179,7 +173,6 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "canon",
         title: "The Canon of Scripture",
         groups: [
           { label: "Start here", items: [
@@ -241,26 +234,15 @@ window.LIBRARY = [
             ["Gary Michuta", "The Case for the Deuterocanon", "", ""]
           ]}
         ]
-      },
+      }
+    ]
+  },
+  {
+    id: "god",
+    title: "God: Essence, Names, Attributes",
+    kind: "locus",
+    sections: [
       {
-        id: "fundamentals",
-        title: "Fundamental Articles",
-        ref: "Baxter, End of Doctrinal Controversies, ch. 2",
-        groups: [
-          { items: [
-            ["Richard Baxter", "A Christian Directory", "Q. 138", ""],
-            ["Herman Witsius", "Sacred Dissertations", "Dissertation 2", ""],
-            ["J. H. Heidegger", "Dissertation on the Foundation of Salvation", "", ""],
-            ["Gisbertus Voetius", "Jesuit Skepticism; On Fundamental Articles and Errors", "", ""],
-            ["Samuel Rutherford", "Examination of Arminianism", "On Fundamentals", ""],
-            ["Samuel Rutherford", "A Free Disputation Against Pretended Liberty of Conscience", "Ch. 5–10", ""],
-            ["Daniel Waterland", "A Discourse of Fundamentals", "", ""],
-            ["Bernhardinus De Moor", "On Religion", "§§6–20", ""]
-          ]}
-        ]
-      },
-      {
-        id: "god",
         title: "The Doctrine of God",
         ref: "Baxter, End of Doctrinal Controversies, ch. 3–4",
         groups: [
@@ -275,8 +257,36 @@ window.LIBRARY = [
             ["Edward Leigh", "A Systeme or Body of Divinity", "Bk. 2, ch. 7", ""],
             ["Herman Venema", "Institutes", "Ch. 6, pp. 155–160", ""],
             ["Heinrich Heppe", "Reformed Dogmatics", "Ch. 5, §§18–36", ""]
-          ]},
-          { label: "Decrees", items: [
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "trinity",
+    title: "Trinity",
+    kind: "locus",
+    sections: [
+      {
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["Gregory of Nyssa", "On Not Three Gods", "", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "decrees",
+    title: "Decrees & Predestination",
+    kind: "locus",
+    sections: [
+      {
+        title: "Decrees",
+        ref: "Baxter, End of Doctrinal Controversies, ch. 3–4",
+        groups: [
+          { items: [
             ["Marcus Friedrich Wendelin", "Compendium", "Ch. 3", ""],
             ["Edward Leigh", "A Systeme or Body of Divinity", "Bk. 3, ch. 1–2", ""],
             ["Johann Heinrich Alsted", "Scholastic-Didactic Theology", "Ch. 4–5", ""],
@@ -290,7 +300,61 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "concupiscence",
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["Augustine", "On the Predestination of the Saints", "", "g"],
+            ["Prosper of Aquitaine", "Defences of St. Augustine", "", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "creation",
+    title: "Creation",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "providence",
+    title: "Providence",
+    kind: "locus",
+    sections: [
+      {
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["Richard Muller", "Divine Will and Human Choice", "Read the dogmatics first. Holtzfus is an alternative, though more advanced.", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "angels",
+    title: "Angels",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "man",
+    title: "Man & the Image of God",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "covenant-of-works",
+    title: "Covenant of Works",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "sin",
+    title: "Sin",
+    kind: "locus",
+    sections: [
+      {
         title: "Concupiscence",
         groups: [
           { label: "Philosophical background", items: [
@@ -305,30 +369,29 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "christology",
-        title: "Christology",
-        note: "The communication of attributes.",
+        title: "From the Core Reading List",
         groups: [
-          { label: "Secondary", items: [
-            ["Richard Cross", "Communicatio Idiomatum", "", ""],
-            ["Richard Cross", "Christology and Metaphysics in the Seventeenth Century", "", ""]
-          ]},
-          { label: "Primary", items: [
-            ["Gisbertus Voetius", "De Potentia Dei", "Select Disputations 1", ""],
-            ["Johannes Combach", "On the Communication of Attributes; against Hesselbein", "", ""],
-            ["Heinrich Gutberleth", "Against Fink", "", ""],
-            ["Rudolph Goclenius", "Against Buscher", "", ""],
-            ["Lambert Daneau", "Against Chemnitz", "", ""],
-            ["J. L. Fabricius", "On the Person of Christ", "", ""],
-            ["Theodor Zwinger", "Disputation on the Communication of Attributes", "", ""],
-            ["Samuel Strimesius", "On the Person of Christ", "", ""],
-            ["C. M. Pfaff", "Institutiones Theologiae Dogmaticae et Moralis", "", ""]
+          { items: [
+            ["Augustine", "Contra Julian", "A great work, but large. Save it for later.", "g"]
           ]}
         ]
-      },
+      }
+    ]
+  },
+  {
+    id: "covenant-of-grace",
+    title: "Covenant of Grace & Its Administrations",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "law",
+    title: "Law: Decalogue, Ritual, Judicial",
+    kind: "locus",
+    sections: [
       {
-        id: "images",
         title: "Images & the Second Commandment",
+        note: "See also the Reformed at large on the second commandment, and practical works on prayer.",
         groups: [
           { label: "Essential", items: [
             ["Francis Turretin", "Institutes of Elenctic Theology", "", "g"],
@@ -357,11 +420,119 @@ window.LIBRARY = [
             ["J. C. Dannhauer", "On the Decalogue", "Especially helpful.", "g"],
             ["Johann Adam Osiander", "Moral Theology", "Especially helpful.", "g"]
           ]}
-        ],
-        note: "See also the Reformed at large on the second commandment, and practical works on prayer."
+        ]
       },
       {
-        id: "liturgy",
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["William Ames", "Conscience", "", ""]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "person-of-christ",
+    title: "Person of Christ",
+    kind: "locus",
+    sections: [
+      {
+        title: "The Communication of Attributes",
+        groups: [
+          { label: "Secondary", items: [
+            ["Richard Cross", "Communicatio Idiomatum", "", ""],
+            ["Richard Cross", "Christology and Metaphysics in the Seventeenth Century", "", ""]
+          ]},
+          { label: "Primary", items: [
+            ["Gisbertus Voetius", "De Potentia Dei", "Select Disputations 1", ""],
+            ["Johannes Combach", "On the Communication of Attributes; against Hesselbein", "", ""],
+            ["Heinrich Gutberleth", "Against Fink", "", ""],
+            ["Rudolph Goclenius", "Against Buscher", "", ""],
+            ["Lambert Daneau", "Against Chemnitz", "", ""],
+            ["J. L. Fabricius", "On the Person of Christ", "", ""],
+            ["Theodor Zwinger", "Disputation on the Communication of Attributes", "", ""],
+            ["Samuel Strimesius", "On the Person of Christ", "", ""],
+            ["C. M. Pfaff", "Institutiones Theologiae Dogmaticae et Moralis", "", ""]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "states-of-christ",
+    title: "States of Christ",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "offices",
+    title: "Offices & Satisfaction",
+    kind: "locus",
+    sections: [
+      {
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["John Davenant", "On the Death of Christ", "", "g"],
+            ["John Owen", "The Death of Death in the Death of Christ", "Worth reading for its popularity and to learn the particularist arguments.", "y"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "calling",
+    title: "Calling",
+    kind: "locus",
+    sections: [
+      {
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["Prosper of Aquitaine", "The Call of All Nations", "", "g"],
+            ["Bernard of Clairvaux", "On Grace and Free Will", "A 'Father,' perhaps.", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "faith",
+    title: "Faith",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "justification",
+    title: "Justification",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "adoption",
+    title: "Adoption",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "sanctification",
+    title: "Sanctification & Good Works",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "perseverance",
+    title: "Perseverance",
+    kind: "locus",
+    sections: []
+  },
+  {
+    id: "worship",
+    title: "Worship",
+    kind: "locus",
+    sections: [
+      {
         title: "Liturgy",
         groups: [
           { items: [
@@ -373,7 +544,43 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "sacraments",
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["George Gillespie", "A Dispute Against the English Popish Ceremonies", "Fine for what it is.", "g"],
+            ["Peter Martyr Vermigli", "Sacred Prayers", "Absolutely yes. Each night, read a Psalm (or a few), read Vermigli's prayer, and pray through it.", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "church",
+    title: "Church, Government & Discipline",
+    kind: "locus",
+    sections: [
+      {
+        title: "Celibacy & the Inquisition",
+        groups: [
+          { label: "Clerical celibacy", items: [
+            ["Henry Wharton", "A Treatise of the Celibacy of the Clergy", "1688", ""],
+            ["Earl Evelyn Sperry", "An Outline of the History of Clerical Celibacy", "1905", ""],
+            ["Henry Charles Lea", "History of Sacerdotal Celibacy", "1907; 1932 4th ed.", ""],
+            ["Helen Parish", "Clerical Celibacy in the West, c.1100–1700", "2016", ""]
+          ]},
+          { label: "Inquisition", items: [
+            ["Henry Charles Lea", "A History of the Inquisition of the Middle Ages", "1888", ""]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "sacraments",
+    title: "Sacraments",
+    kind: "locus",
+    sections: [
+      {
         title: "The Sacraments",
         groups: [
           { label: "General", items: [
@@ -417,7 +624,22 @@ window.LIBRARY = [
         ]
       },
       {
-        id: "purgatory",
+        title: "From the Core Reading List",
+        groups: [
+          { items: [
+            ["Peter Martyr Vermigli", "Oxford Treatise and Disputation on the Eucharist", "", "g"],
+            ["Augustine", "On Baptism", "", "g"]
+          ]}
+        ]
+      }
+    ]
+  },
+  {
+    id: "last-things",
+    title: "Last Things",
+    kind: "locus",
+    sections: [
+      {
         title: "Purgatory, Indulgences & Satisfaction",
         groups: [
           { label: "Reformed & Lutheran", items: [
@@ -485,19 +707,61 @@ window.LIBRARY = [
             ["Lawrence Anderton", "On Purgatory and Indulgences", "", ""]
           ]}
         ]
+      }
+    ]
+  },
+  {
+    id: "cautions",
+    title: "Cautions & Open Questions",
+    kind: "list",
+    intro: "Works to approach with care, entries still to be identified, and suggestions not yet filed.",
+    sections: [
+      {
+        title: "Cautions",
+        groups: [
+          { label: "Hesitant", items: [
+            ["J. Gresham Machen", "Christianity and Liberalism", "Unread by the reviewer, who assumes it is weak.", "o"],
+            ["Cyril of Alexandria", "Commentary on John", "It's alright, but Gomarus on John is more profitable.", "o"],
+            ["John Cosin", "The History of Popish Transubstantiation", "Better books exist.", "o"]
+          ]},
+          { label: "Not recommended", items: [
+            ["Martin Luther", "The Bondage of the Will", "", "r"],
+            ["Martin Luther", "On Christian Freedom", "", "r"],
+            ["Martin Luther", "Commentary on Galatians", "Say no to antinomianism.", "r"],
+            ["Eusebius", "Church History", "", "r"],
+            ["Alphonsus Liguori", "The Glories of Mary", "", "r"],
+            ["C. S. Lewis", "Mere Christianity", "Just read Baxter.", "r"],
+            ["Tertullian", "Against Marcion", "", "r"],
+            ["Origen", "Against Celsus", "", "r"],
+            ["Jonathan Edwards", "Sinners in the Hands of an Angry God", "", "r"],
+            ["Jonathan Edwards", "Freedom of the Will", "", "r"],
+            ["Martin Chemnitz", "Examination of the Council of Trent", "Read Perkins' Reformed Catholic first.", "r"],
+            ["—", "Homilies of Roman Chrysostom", "", "r"],
+            ["Pseudo-Dionysius", "Works", "", "r"],
+            ["Thomas Watson", "A Body of Divinity", "Read Ames instead.", "r"],
+            ["Theodore Beza", "Christian Questions and Answers", "Too long if both parts are read. Your time is better spent elsewhere.", "r"]
+          ]}
+        ]
       },
       {
-        id: "church-history-topics",
-        title: "Celibacy & the Inquisition",
+        title: "To Clarify",
         groups: [
-          { label: "Clerical celibacy", items: [
-            ["Henry Wharton", "A Treatise of the Celibacy of the Clergy", "1688", ""],
-            ["Earl Evelyn Sperry", "An Outline of the History of Clerical Celibacy", "1905", ""],
-            ["Henry Charles Lea", "History of Sacerdotal Celibacy", "1907; 1932 4th ed.", ""],
-            ["Helen Parish", "Clerical Celibacy in the West, c.1100–1700", "2016", ""]
-          ]},
-          { label: "Inquisition", items: [
-            ["Henry Charles Lea", "A History of the Inquisition of the Middle Ages", "1888", ""]
+          { items: [
+            ["John Calvin", "Institutes", "Only some parts are worth reading.", ""],
+            ["Samuel Rutherford", "Lex, Rex", "", ""],
+            ["—", "On the Christ Is One", "Unclear. Possibly Cyril of Alexandria, On the Unity of Christ.", ""],
+            ["—", "Ecclesiastical Institutes", "Possibly Mosheim.", ""]
+          ]}
+        ]
+      },
+      {
+        title: "Unplaced",
+        note: "Suggested additions to an unnamed \"third\" topic. They still need filing under the right locus.",
+        groups: [
+          { items: [
+            ["Paul Voet", "", "", ""],
+            ["Rudolph Goclenius", "", "", ""],
+            ["Richard Baxter", "Methodus Theologiae", "", ""]
           ]}
         ]
       }

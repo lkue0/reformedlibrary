@@ -135,9 +135,9 @@ main{min-width:0}
 .panel-head .over{display:block;margin-bottom:6px}
 .panel-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.8vw,50px);line-height:1.02;margin:0;letter-spacing:-.01em}
 .panel-head p{margin:10px 0 0;color:var(--ink-2);max-width:620px}
-.panel+.panel{margin-top:48px}
-.searching .panel-head h2{font-size:clamp(26px,3.6vw,34px)}
-.searching .pager{display:none}
+.panel:not([hidden])~.panel:not([hidden]){margin-top:48px}
+body.searching .panel-head h2{font-size:clamp(26px,3.6vw,34px)}
+body.searching .pager{display:none}
 .nothing{border-radius:var(--radius);padding:clamp(28px,5vw,48px);text-align:center;color:var(--ink-3);font-family:var(--serif);font-style:italic;font-size:22px}
 .nothing small{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:13.5px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
@@ -198,20 +198,57 @@ footer .sdg{font-family:var(--serif);font-style:italic;font-size:24px;color:var(
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{transform:translateY(-3px)}
 
+/* collapsible section header + topic cards (cards only used on phones) */
+button.sec-head{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;width:100%;margin-bottom:6px;cursor:default}
+.chev{display:none}
+.back,.home,.tap-hint{display:none}
+.tcard.blank{opacity:.55}.tcard.dim{opacity:.4}
+
 @media (max-width:900px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:6px}
-  .rail{min-width:0}
-  .rail{position:sticky;top:69px;z-index:39;max-height:none;overflow:visible;padding:8px;border-radius:16px;margin:0 -4px}
-  .rail h5{display:none}
-  .tabs-wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:24px}
-  .tabs-wrap::-webkit-scrollbar{display:none}
-  .tabs{flex-direction:row;gap:6px}
-  .tab{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--glass-strong);border-radius:999px;padding:7px 13px;font-size:13px}
-  .tab .c{display:none}
-  .tab .n{width:auto}
-  .controls{position:relative;top:0}
-  html{scroll-padding-top:140px}
+  .rail{display:none}
+  .layout{display:block;padding:4px 14px 60px}
+  .controls{position:relative;top:0;padding:6px 14px}
+  html{scroll-padding-top:80px}
+  body[data-view="tab"] .hero{display:none}
+  body[data-view="tab"]:not(.searching) .controls{padding-top:12px}
+
+  .home:not([hidden]){display:block}
+  .home-h{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 6px 10px}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+  .tcard{position:relative;display:flex;flex-direction:column;gap:3px;padding:15px 40px 15px 18px;border-radius:18px;text-decoration:none;color:var(--ink);
+    opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .tcard.in{opacity:1;transform:none}.tcard.blank.in{opacity:.55}.tcard.dim.in{opacity:.4}
+  .tcard:active{transform:scale(.98)}
+  .tc-n{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .tcard b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.15}
+  .tc-s{font-size:13px;color:var(--ink-2);line-height:1.35}
+  .tc-c{font-size:12px;font-weight:600;color:var(--ink-3)}
+  .tc-c:empty{display:none}
+  .chev{display:block;position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink-3);border-top:2px solid var(--ink-3);
+    transform:translateY(-50%) rotate(45deg);transition:transform .35s var(--ease)}
+
+  .back:not([hidden]){display:inline-flex;align-items:center;gap:4px;margin:4px 0 2px;padding:8px 14px 8px 10px;border-radius:999px;font-size:14px;font-weight:600;
+    color:var(--accent);text-decoration:none;background:var(--glass-strong);border:1px solid var(--line)}
+  .searching .back{display:none}
+  .panel-head{margin:14px 4px 16px}
+  .tap-hint{display:block;font-size:13px;color:var(--ink-3)}
+  .searching .tap-hint{display:none}
+
+  .section{padding:0;margin-bottom:12px}
+  button.sec-head{position:relative;padding:18px 48px 18px 20px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sec-head h3{font-size:24px}
+  .sec-head .count{margin-top:3px}
+  .sec-head .chev{right:20px;transform:translateY(-50%) rotate(135deg)}
+  .section.open .sec-head .chev{transform:translateY(-30%) rotate(-45deg)}
+  .sec-body{padding:0 14px 16px}
+  .section:not(.open) .sec-body{display:none}
+  .searching .section .sec-body{display:block}
+  .searching .sec-head .chev{display:none}
+  .sec-note{margin:0 6px}
+  .group{margin-top:14px}
+  .work{padding:10px 8px}
 }
+
 @media (max-width:640px){
   .seg{width:100%}.seg button{flex:1;padding:8px 6px;font-size:13px}
   .work:hover{transform:none}
@@ -281,27 +318,38 @@ footer .sdg{font-family:var(--serif);font-style:italic;font-size:24px;color:var(
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="data.js"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function(){
   const LABEL={g:"Recommended",y:"Optional",o:"Hesitant",r:"Not recommended"};
   const TABS=window.LIBRARY;
   const main=document.getElementById('main'), wrap=document.getElementById('tabs-wrap'), layout=document.querySelector('.layout');
+  const mq=matchMedia('(max-width:900px)');
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const unique=new Set();
-  const loci=TABS.filter(t=>t.kind==='locus');
+  const loci=TABS.filter(t=>t.kind==='locus'), lists=TABS.filter(t=>t.kind!=='locus');
   let li=0;
   TABS.forEach(t=>{if(t.kind==='locus')t.num=++li;
     t.count=0;const seen=new Set();
     t.sections.forEach(s=>s.groups.forEach(g=>g.items.forEach(([a,ti])=>{const k=a+'|'+ti;unique.add(k);if(!seen.has(k)){seen.add(k);t.count++}})));
   });
+  const plural=n=>n+(n===1?' work':' works');
 
-  // rail
+  // desktop rail
   const tabLink=t=>`<a class="tab${t.count?'':' blank'}" role="tab" href="#${t.id}" data-id="${t.id}" aria-selected="false">
       <span class="n">${t.num||'✠'}</span><span class="t">${esc(t.title)}</span><span class="c">${t.count}</span></a>`;
-  wrap.innerHTML=`<h5>Reading Lists</h5><div class="tabs">${TABS.filter(t=>t.kind!=='locus').map(tabLink).join('')}</div>
+  wrap.innerHTML=`<h5>Reading Lists</h5><div class="tabs">${lists.map(tabLink).join('')}</div>
     <h5>Loci Communes</h5><div class="tabs">${loci.map(tabLink).join('')}</div>`;
-  // on mobile one strip: core, loci..., cautions — reorder by DOM order for small screens is fine as-is
+
+  // mobile home: topic cards
+  const tcard=t=>`<a class="tcard glass${t.count?'':' blank'}" href="#${t.id}" data-id="${t.id}">
+      <span class="tc-n">${t.num?'Locus '+t.num:'Reading List'}</span>
+      <b>${esc(t.title)}</b>
+      <span class="tc-s">${t.sections.length?t.sections.map(s=>esc(s.title)).join(' · '):'Nothing filed yet'}</span>
+      <span class="tc-c">${t.count?plural(t.count):''}</span><i class="chev" aria-hidden="true"></i></a>`;
+  main.insertAdjacentHTML('beforeend',`<section class="home" id="home" hidden>
+    <h5 class="home-h">Reading Lists</h5><div class="tgrid">${lists.map(tcard).join('')}</div>
+    <h5 class="home-h">Loci Communes</h5><div class="tgrid">${loci.map(tcard).join('')}</div></section>`);
 
   // panels
   const workHTML=([a,t,note,r])=>{
@@ -315,44 +363,55 @@ footer .sdg{font-family:var(--serif);font-style:italic;font-size:24px;color:var(
       </div></li>`};
   TABS.forEach((t,i)=>{
     const over=t.kind==='locus'?`Locus ${t.num} of ${loci.length}`:'Reading List';
+    const single=t.sections.length===1;
     const secs=t.sections.map(s=>{let n=0;
       const groups=s.groups.map(g=>{n+=g.items.length;
         return `<div class="group">${g.label?`<h4>${esc(g.label)}</h4>`:''}<ul class="list">${g.items.map(workHTML).join('')}</ul></div>`}).join('');
-      return `<article class="section glass">
-        <div class="sec-head"><div><h3>${esc(s.title)}</h3>${s.ref?`<div class="ref">${esc(s.ref)}</div>`:''}</div><span class="count">${n}</span></div>
-        ${s.note?`<p class="sec-note">${esc(s.note)}</p>`:''}${groups}</article>`}).join('');
+      return `<article class="section glass${single?' open':''}">
+        <button class="sec-head" type="button" aria-expanded="${single}"><div><h3>${esc(s.title)}</h3>${s.ref?`<div class="ref">${esc(s.ref)}</div>`:''}</div><span class="count">${n}</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="sec-body">${s.note?`<p class="sec-note">${esc(s.note)}</p>`:''}${groups}</div></article>`}).join('');
     const prev=TABS[i-1], next=TABS[i+1];
     main.insertAdjacentHTML('beforeend',`<section class="panel" id="p-${t.id}" data-id="${t.id}" role="tabpanel" hidden>
-      <header class="panel-head"><span class="over">${over}</span><h2>${esc(t.title)}</h2>${t.intro?`<p>${esc(t.intro)}</p>`:''}</header>
+      <a class="back" href="#topics">‹ All topics</a>
+      <header class="panel-head"><span class="over">${over}</span><h2>${esc(t.title)}</h2>${t.intro?`<p>${esc(t.intro)}</p>`:''}
+        ${t.sections.length>1?`<p class="tap-hint">${t.sections.length} sections · tap one to open it</p>`:''}</header>
       ${secs||`<div class="nothing glass">Nothing has been filed under this locus yet.<small>Add works for it in data.js.</small></div>`}
-      <nav class="pager">${prev?`<a class="prev glass" href="#${prev.id}"><span>← Previous</span><b>${esc(prev.title)}</b></a>`:''}${next?`<a class="next glass" href="#${next.id}"><span>Next →</span><b>${esc(next.title)}</b></a>`:''}</nav>
+      <nav class="pager">${prev?`<a class="prev glass" href="#${prev.id}"><span>‹ Previous</span><b>${esc(prev.title)}</b></a>`:''}${next?`<a class="next glass" href="#${next.id}"><span>Next ›</span><b>${esc(next.title)}</b></a>`:''}</nav>
     </section>`);
   });
+  main.addEventListener('click',e=>{const h=e.target.closest('.sec-head');if(!h)return;
+    const s=h.parentElement;s.classList.toggle('open');h.setAttribute('aria-expanded',s.classList.contains('open'));
+    if(s.classList.contains('open'))s.querySelectorAll('.work').forEach(w=>w.style.removeProperty('animation'));});
 
   // counters
   const countUp=(el,to)=>{const t0=performance.now(),d=1400;
     (function f(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)};
   countUp(document.getElementById('s-works'),unique.size);countUp(document.getElementById('s-topics'),loci.length);
 
-  // tabs
-  let current=null;
-  const reveal=panel=>panel.querySelectorAll('.section,.nothing').forEach((s,k)=>{s.classList.remove('in');s.style.transitionDelay=Math.min(k,6)*60+'ms';
+  // routing: "#id" opens a topic; on phones no hash (or #topics) shows the topic cards
+  let route=null, homeY=0;
+  const q=document.getElementById('q');
+  const resolve=()=>{const h=location.hash.slice(1);return TABS.some(t=>t.id===h)?h:(mq.matches?'home':TABS[0].id)};
+  const reveal=el=>el.querySelectorAll('.section,.nothing,.tcard').forEach((s,k)=>{s.classList.remove('in');s.style.transitionDelay=Math.min(k,8)*40+'ms';
     requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('in')))});
-  function show(id,scroll){
-    if(!TABS.some(t=>t.id===id))id=TABS[0].id;
-    current=id;
-    if(q.value){q.value='';}
-    apply(true);
-    document.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.id!==id);
-    wrap.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.id===id));
-    const a=wrap.querySelector(`.tab[data-id="${id}"]`);
-    if(getComputedStyle(wrap).display==='flex')wrap.scrollTo({left:a.offsetLeft-wrap.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
-    else{const rail=document.getElementById('rail');if(a.offsetTop<rail.scrollTop||a.offsetTop>rail.scrollTop+rail.clientHeight-40)rail.scrollTo({top:a.offsetTop-rail.clientHeight/2,behavior:'smooth'})}
-    reveal(document.getElementById('p-'+id));
-    if(scroll){const top=layout.getBoundingClientRect().top+scrollY-150;if(scrollY>top)scrollTo({top,behavior:'smooth'})}
+  function go(scroll){
+    const prev=route;route=resolve();
+    if(prev==='home'&&route!=='home')homeY=scrollY;
+    document.body.dataset.view=route==='home'?'home':'tab';
+    if(q.value)q.value='';
+    apply();
+    wrap.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.id===route));
+    const a=wrap.querySelector(`.tab[data-id="${route}"]`), rail=document.getElementById('rail');
+    if(a&&!mq.matches&&(a.offsetTop<rail.scrollTop||a.offsetTop>rail.scrollTop+rail.clientHeight-40))rail.scrollTo({top:a.offsetTop-rail.clientHeight/2});
+    reveal(route==='home'?document.getElementById('home'):document.getElementById('p-'+route));
+    if(!scroll)return;
+    if(mq.matches)scrollTo(0,route==='home'?homeY:0);
+    else{const top=layout.getBoundingClientRect().top+scrollY-150;if(scrollY>top)scrollTo({top,behavior:'smooth'})}
   }
-  addEventListener('hashchange',()=>show(location.hash.slice(1),true));
-  document.querySelector('.brand').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+  addEventListener('hashchange',()=>go(true));
+  mq.addEventListener?mq.addEventListener('change',()=>go(false)):mq.addListener(()=>go(false));
+  document.querySelector('.brand').onclick=e=>{e.preventDefault();
+    if(mq.matches&&route!=='home'){homeY=0;location.hash='topics'}else scrollTo({top:0,behavior:'smooth'})};
 
   // theme
   document.getElementById('theme').onclick=()=>{
@@ -369,16 +428,16 @@ footer .sdg{font-family:var(--serif);font-style:italic;font-size:24px;color:var(
   requestAnimationFrame(()=>movePill(seg.querySelector('[aria-pressed="true"]')));
   addEventListener('resize',()=>movePill(seg.querySelector('[aria-pressed="true"]')));
 
-  // search + filter: search spans every tab; the filter applies to what is shown
-  const q=document.getElementById('q');
+  // search spans every topic; the filter applies to whatever is shown
   const hl=(el,term)=>{const raw=el.dataset.raw;if(!raw)return;const badge=el.querySelector('.badge');
     let h=esc(raw);if(term){const re=new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark>$1</mark>')}
     el.innerHTML=h;if(badge)el.appendChild(badge)};
-  function apply(quiet){
+  function apply(){
     const term=q.value.trim().toLowerCase(), searching=!!term;let any=false;
-    layout.classList.toggle('searching',searching);
+    document.body.classList.toggle('searching',searching);
+    document.getElementById('home').hidden=searching||route!=='home';
     document.querySelectorAll('.panel').forEach(panel=>{
-      let pn=0;
+      const id=panel.dataset.id;let pn=0;
       panel.querySelectorAll('.section').forEach(sec=>{let n=0;
         sec.querySelectorAll('.group').forEach(g=>{let gn=0;
           g.querySelectorAll('.work').forEach(w=>{
@@ -391,25 +450,28 @@ footer .sdg{font-family:var(--serif);font-style:italic;font-size:24px;color:var(
           g.style.display=gn?'':'none';n+=gn;});
         sec.style.display=n?'':'none';sec.querySelector('.count').textContent=n;if(n)sec.classList.add('in');pn+=n;});
       const nothing=panel.querySelector('.nothing');if(nothing)nothing.style.display=filter==='all'&&!searching?'':'none';
-      const tab=wrap.querySelector(`.tab[data-id="${panel.dataset.id}"]`);
-      const isEmptyLocus=!!nothing;
-      if(searching){panel.hidden=!pn;tab.classList.toggle('nomatch',!pn);tab.querySelector('.c').textContent=pn;}
-      else{panel.hidden=panel.dataset.id!==current;tab.classList.remove('nomatch');tab.querySelector('.c').textContent=filter==='all'?TABS.find(t=>t.id===panel.dataset.id).count:pn;}
-      if(searching?pn:panel.dataset.id===current&&(pn||isEmptyLocus&&filter==='all'))any=true;
+      const shownCount=filter==='all'?TABS.find(t=>t.id===id).count:pn;
+      const tab=wrap.querySelector(`.tab[data-id="${id}"]`), card=document.querySelector(`.tcard[data-id="${id}"]`);
+      if(searching){panel.hidden=!pn;tab.classList.toggle('nomatch',!pn);tab.querySelector('.c').textContent=pn;if(pn)any=true;}
+      else{panel.hidden=id!==route;tab.classList.remove('nomatch');tab.querySelector('.c').textContent=shownCount;
+        if(id===route&&(pn||nothing&&filter==='all'))any=true;}
+      card.querySelector('.tc-c').textContent=searching?'':(shownCount?plural(shownCount):'');
+      card.classList.toggle('dim',filter!=='all'&&!shownCount);
     });
+    if(route==='home'&&!searching)any=true;
     const emp=document.getElementById('empty');
     emp.textContent=searching?'No works match your search.':'No works in this topic match that filter.';
     emp.style.display=any?'none':'block';
   }
-  let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{apply();if(!q.value)show(current)},120)});
-  wrap.addEventListener('click',e=>{const a=e.target.closest('.tab');if(a&&a.dataset.id===current&&q.value){e.preventDefault();show(current,true)}});
+  let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{apply();if(!q.value)reveal(route==='home'?document.getElementById('home'):document.getElementById('p-'+route))},120)});
+  wrap.addEventListener('click',e=>{const a=e.target.closest('.tab');if(a&&a.dataset.id===route&&q.value){e.preventDefault();go(true)}});
 
   // back to top
   const tt=document.getElementById('totop');
   addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>900),{passive:true});
   tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-  show(location.hash.slice(1),false);
+  go(false);
 })();
 </script>
 </body>
